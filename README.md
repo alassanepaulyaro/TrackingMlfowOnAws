@@ -1,6 +1,8 @@
-### Tracking MLFLOW On AWS
+# Tracking MLFLOW On AWS
 
-### MLflow on AWS Setup:
+![Tracking MLFLOW ON AWS](MLFOW-With-AWS.png "MLFLOW ON AWS")
+
+## MLflow on AWS Setup
 
 1. Login to AWS console.
 2. Create IAM user with AdministratorAccess
@@ -9,6 +11,7 @@
 5. Create EC2 machine (Ubuntu) & add Security groups 5000 port
 
 Run the following command on EC2 machine
+
 ```bash
 sudo apt update
 
@@ -43,11 +46,9 @@ mlflow server -h 0.0.0.0 --default-artifact-root s3://mlflowtrackingyaro
 #### in local use vscode open terminal (bash) 
 source activate venv/
 
-#set uri in your local terminal and in your code 
+# Set the MLflow tracking URI to point to the EC2 instance
 export MLFLOW_TRACKING_URI=http://ec2-13-39-105-24.eu-west-3.compute.amazonaws.com:5000/
 
-#### update app.py to have same url and run 
+#### Update your app.py to use the same URI. Then run:
 
-python app.py 
-
-
+python app.py
